@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Eigenforce Prototype Test</title>
+  <meta name="description" content="Eigenforce P-002 Extended prototype test.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23171717'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23eee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../src/style.css">
+  <!-- Classic scripts work directly under file://; no imports, fetch, or build step. -->
+  <script defer src="../src/core.js"></script>
+  <script defer src="../src/chambers.js"></script>
+  <script defer src="../src/telemetry.js"></script>
+  <script defer src="../src/app.js"></script>
+</head>
+<body>
+  <main>
+    <section id="start-screen" class="start-screen">
+      <a class="return-to-flight" href="../flight/index.html">返回 3D 訓練</a>
+      <h1>Eigenforce Prototype Test</h1>
+      <form id="start-form">
+        <label for="tester-id">Tester ID <span>（選填）</span></label>
+        <input id="tester-id" name="tester-id" type="text" placeholder="T03" maxlength="16" pattern="[A-Za-z0-9]{1,16}" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="tester-note">
+        <span id="tester-note">使用 Human 提供的代碼，不填姓名或 email。</span>
+        <div id="start-chamber-control" hidden>
+        <label for="start-chamber">起始關卡</label>
+        <select id="start-chamber" name="start-chamber"></select>
+        </div>
+        <button id="start" type="submit">Start</button>
+      </form>
+    </section>
+    <div id="session-view" class="session-view" hidden>
+    <header><h1 id="chamber">Chamber 1 / 11</h1>
+      <div id="chamber-navigation" class="chamber-nav" hidden><label for="chamber-select">選關</label><select id="chamber-select"></select><button id="jump" type="button">前往</button></div>
+      <a class="return-to-flight" href="../flight/index.html">返回 3D 訓練</a>
+    </header>
+    <section id="play" aria-label="Transform field">
+      <p id="objective" class="objective">用同一次變換，把所有實心核心送進同形的空心接收器。</p>
+      <div class="field-wrap"><canvas id="field" width="960" height="440" aria-label="固定視角場地：實心核心、空心接收器、格線與中央固定點。">需要支援 Canvas 2D 的瀏覽器。</canvas></div>
+      <div class="readout">
+        <span id="alignment"></span>
+        <span id="relay-progress" hidden></span>
+        <span id="trail" aria-label="操作路線"></span>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div id="route-choice" class="route-choice" hidden>
+        <p id="route-offer"></p>
+        <div class="end-actions"><button id="try-route" type="button"></button><button id="next-chamber" type="button">下一關</button></div>
+      </div>
+      <div id="controls" class="controls">
+        <button id="stretch" class="operator" aria-label="STRETCH">
+          <svg aria-hidden="true" viewBox="0 0 48 24"><path d="M19 7h10v10H19zM3 12h10M7 8l-4 4 4 4M35 12h10M41 8l4 4-4 4"/></svg><span>STRETCH</span>
+        </button>
+        <button id="shear" class="operator" aria-label="SHEAR">
+          <svg aria-hidden="true" viewBox="0 0 48 24"><path d="M16 18h16l6-12H22zM4 7h10M10 3l4 4-4 4M34 20h10"/></svg><span>SHEAR</span>
+        </button>
+        <button id="undo">Undo</button><button id="reset">Reset</button>
+      </div>
+      <p id="hint" class="hint">按住預覽，放開執行。移出按鈕或按 Esc 取消。</p>
+      <button id="leave-route" class="quiet-button" type="button" hidden>略過支線</button>
+    </section>
+    <section id="finish" class="finish" hidden aria-labelledby="finish-title">
+      <h2 id="finish-title">Chambers complete</h2>
+      <p id="finish-message">十一個 chambers 已完成。</p>
+      <div id="route-library" class="route-library" hidden>
+        <p id="route-summary"></p>
+        <div id="route-links" class="end-actions"></div>
+      </div>
+      <div class="end-actions"><button id="replay">Replay Challenge</button><button id="exit">End Session</button></div>
+    </section>
+    <footer><button id="copy" hidden>Copy Results</button><button id="export">Export Telemetry</button><span id="export-status" role="status">紀錄只留在本頁；關閉前請複製或匯出。</span></footer>
+    <p id="copy-status" role="status" aria-live="polite"></p>
+    <section id="copy-panel" hidden><label for="results-text">Results JSON</label><textarea id="results-text" readonly rows="8" spellcheck="false"></textarea></section>
+    </div>
+    <noscript>請在瀏覽器啟用 JavaScript 後重新開啟此檔案。</noscript>
+  </main>
+</body>
+</html>

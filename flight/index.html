@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Eigenforce｜摺航駕駛訓練</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#d8eafa;background:#07101e;color-scheme:dark;--cyan:#75e6f2;--edge:#32556c}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+/* Godot writes inline pixel sizes. Cap them at the frame so a phone rotating
+   from a wider layout doesn't shrink its entire input surface to fit yesterday's width. */
+#canvas{display:block;width:100%;height:100%;max-width:100%;max-height:100%;outline:none;touch-action:none}
+#loading{position:absolute;inset:0;display:grid;place-content:center;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 45%,#142c40,#07101e 64%)}
+#loading[hidden]{display:none}
+small{color:var(--cyan);letter-spacing:.18em}
+h1{font-weight:600;font-size:clamp(22px,4vw,34px);margin:6px 0 14px}
+progress{accent-color:var(--cyan);width:min(250px,75vw);margin:0 auto}
+p{font-size:14px;color:#adc3d5;max-width:38ch}
+a{display:inline-block;margin:8px auto 0;padding:8px 14px;border:1px solid var(--edge);color:#cdeafa;text-decoration:none;border-radius:4px}
+a:focus-visible{outline:2px solid var(--cyan)}
+</style>
+
+</head>
+<body>
+<canvas id="canvas" tabindex="0" aria-label="Eigenforce 摺航訓練。按 1、2、3 變換；拖曳或方向鍵轉鏡頭，Q 換鏡位，E 換船，G 看泊位，F 回港，V 切換角度，Z 復原、R 重置。"></canvas>
+<section id="loading" aria-label="載入狀態">
+<small>EIGENFORCE / ORBITAL ACADEMY</small>
+<h1>摺航駕駛訓練</h1>
+<progress id="progress"></progress>
+<p id="message" role="status">模擬艙載入中…</p>
+<a href="../core/index.html">開啟 2D 原版</a>
+<noscript><p>此模擬需要 JavaScript 和 WebGL 2。</p></noscript>
+</section>
+<script src="index.js"></script>
+<script>
+(() => {
+  const overlay = document.getElementById('loading');
+  const bar = document.getElementById('progress');
+  const message = document.getElementById('message');
+  const fail = (error) => {
+    message.textContent = '3D 模擬無法載入。請確認瀏覽器支援 WebGL 2，或使用上面的 2D 原版入口。';
+    bar.hidden = true;
+    console.error(error);
+  };
+  if (typeof Engine !== 'function') { fail('Godot loader unavailable'); return; }
+  const missing = Engine.getMissingFeatures({threads: false});
+  if (missing.length) { fail(missing.join(', ')); return; }
+  const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3013296,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
+  engine.startGame({onProgress(current, total) {
+    if (total > 0) { bar.max = total; bar.value = current; }
+  }}).then(() => { overlay.hidden = true; }, fail);
+})();
+</script>
+</body>
+</html>
+
