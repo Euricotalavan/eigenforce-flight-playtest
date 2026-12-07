@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="eigenforce-build" content="flight-onboarding-r5">
 <title>Eigenforce｜摺航駕駛訓練</title>
 <style>
 :root{font-family:system-ui,sans-serif;color:#d8eafa;background:#07101e;color-scheme:dark;--cyan:#75e6f2;--edge:#32556c}
@@ -46,8 +47,8 @@ a:focus-visible{outline:2px solid var(--cyan)}
   if (typeof Engine !== 'function') { fail('Godot loader unavailable'); return; }
   const missing = Engine.getMissingFeatures({threads: false});
   if (missing.length) { fail(missing.join(', ')); return; }
-  const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3083388,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
-  engine.startGame({onProgress(current, total) {
+  const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-onboarding-r5.pck":3129900,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
+  engine.startGame({mainPack:"index-onboarding-r5.pck", onProgress(current, total) {
     if (total > 0) { bar.max = total; bar.value = current; }
   }}).then(() => { overlay.hidden = true; }, fail);
 })();
