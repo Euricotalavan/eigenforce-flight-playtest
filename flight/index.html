@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="eigenforce-build" content="flight-onboarding-r5">
+<meta name="eigenforce-build" content="ow70-web-r2">
 <title>Eigenforce｜摺航駕駛訓練</title>
 <style>
 :root{font-family:system-ui,sans-serif;color:#d8eafa;background:#07101e;color-scheme:dark;--cyan:#75e6f2;--edge:#32556c}
 html,body{margin:0;width:100%;height:100%;overflow:hidden}
 /* Godot writes inline pixel sizes. Cap them at the frame so a phone rotating
    from a wider layout doesn't shrink its entire input surface to fit yesterday's width. */
-#canvas{display:block;width:100%;height:100%;max-width:100%;max-height:100%;outline:none;touch-action:none}
+#canvas{display:block;width:100%;height:100%;max-width:100%;max-height:100%;outline:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #loading{position:absolute;inset:0;display:grid;place-content:center;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 45%,#142c40,#07101e 64%)}
 #loading[hidden]{display:none}
 small{color:var(--cyan);letter-spacing:.18em}
@@ -24,7 +24,7 @@ a:focus-visible{outline:2px solid var(--cyan)}
 
 </head>
 <body>
-<canvas id="canvas" tabindex="0" aria-label="Eigenforce 摺航訓練。按 1、2、3 變換；拖曳或方向鍵轉鏡頭，Q 換鏡位，E 換船，G 看泊位，F 回港，V 切換角度，Z 復原、R 重置。P 回看航跡，空白鍵暫停，方括號換摺，Esc 返回飛行。"></canvas>
+<canvas id="canvas" tabindex="0" aria-label="Eigenforce 摺航訓練。按住畫面上的摺疊或預看按鈕看落點，放開才移動；拖曳空白場地轉鏡頭。"></canvas>
 <section id="loading" aria-label="載入狀態">
 <small>EIGENFORCE / ORBITAL ACADEMY</small>
 <h1>摺航駕駛訓練</h1>
@@ -47,12 +47,11 @@ a:focus-visible{outline:2px solid var(--cyan)}
   if (typeof Engine !== 'function') { fail('Godot loader unavailable'); return; }
   const missing = Engine.getMissingFeatures({threads: false});
   if (missing.length) { fail(missing.join(', ')); return; }
-  const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-onboarding-r5.pck":3129900,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
-  engine.startGame({mainPack:"index-onboarding-r5.pck", onProgress(current, total) {
+  const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index-ow70-web-r2.pck":3746568,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
+  engine.startGame({mainPack:"index-ow70-web-r2.pck",onProgress(current, total) {
     if (total > 0) { bar.max = total; bar.value = current; }
   }}).then(() => { overlay.hidden = true; }, fail);
 })();
 </script>
 </body>
 </html>
-
